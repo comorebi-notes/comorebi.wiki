@@ -18,3 +18,10 @@ Bundler could not find compatible versions for gem "rails":
   - ruby 2.4.0 と rails 5.0.1 で発生。次期バージョンの rails で修正予定。
 - `Can't connect to local MySQL server through socket '/tmp/mysql.sock'`
   - http://qiita.com/carotene512/items/e00076fe3990b9178cc0
+- `Mysql2::Error: Access denied for user...`
+  - 以下で解決
+  ```
+mysql -u root
+> create user comorebi@localhost;
+> grant all on *.* to 'comorebi'@'localhost`;
+  ```
