@@ -23,5 +23,5 @@ Bundler could not find compatible versions for gem "rails":
   ```
 mysql -u root
 > create user comorebi@localhost;
-> grant all on *.* to 'comorebi'@'localhost`;
+> grant all on *.* to 'comorebi'@'localhost';
   ```
