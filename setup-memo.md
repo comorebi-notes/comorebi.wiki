@@ -25,3 +25,13 @@ mysql -u root
 > create user comorebi@localhost;
 > grant all on *.* to 'comorebi'@'localhost';
   ```
+- Heroku でアプリが起動しない
+  - 以下を実行
+  ```
+  heroku login
+  heroku addons:add cleardb:ignite -a comorebi
+  heroku addons:destroy heroku-postgresql -a comorebi
+  heroku config | grep CLEARDB_DATABASE_URL -a comorebi
+  heroku config:set DATABASE_URL='<↑の結果をmysql2に変更したもの>' -a comorebi
+  heroku run rake db:migrate -a comorebi
+  ```
